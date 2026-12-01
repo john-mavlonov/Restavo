@@ -1,0 +1,1050 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --restavo-primary: #7047EB;
+  --restavo-accent: #9B7BFF;
+  --restavo-page-bg: #090710;
+  --restavo-section-bg: #100C1B;
+  --restavo-card-bg: #161124;
+  --restavo-heading: #FFFFFF;
+  --restavo-body: #E7E2F7;
+  --restavo-muted: #9B93B4;
+  --restavo-border: #2A2242;
+  --restavo-btn-bg: #7047EB;
+  --restavo-btn-text: #FFFFFF;
+  --restavo-header-bg: #090710;
+  --restavo-footer-bg: #06050B;
+  --restavo-radius: 14px;
+  --restavo-duration: 200ms;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--restavo-page-bg);
+  color: var(--restavo-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--restavo-duration) ease, color var(--restavo-duration) ease;
+  overflow-x: hidden;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+/* ============================================================================
+   UNIFIED MANTINE UI ADAPTATION TO RESTAVO BRAND TOKENS (NO DEFAULT GRAY!)
+   ============================================================================ */
+
+/* Inputs, Selects, Textareas, ColorInputs, NumberInputs */
+.mantine-Input-input {
+  background-color: color-mix(in srgb, var(--restavo-page-bg) 68%, var(--restavo-card-bg)) !important;
+  border-color: var(--restavo-border) !important;
+  color: var(--restavo-heading) !important;
+  border-radius: 12px !important;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+html:not(.dark) .mantine-Input-input {
+  background-color: #ffffff !important;
+  border-color: #d6dae6 !important;
+  color: var(--restavo-heading) !important;
+}
+
+.mantine-Input-input::placeholder {
+  color: var(--restavo-muted) !important;
+  opacity: 0.78;
+}
+
+.mantine-Input-input:focus,
+.mantine-Input-input:focus-within {
+  border-color: var(--restavo-primary) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--restavo-primary) 20%, transparent) !important;
+}
+
+/* Comfortable, non-clipping Textarea sizing & smooth internal padding */
+.mantine-Textarea-input {
+  min-height: 112px !important;
+  padding: 12px 14px !important;
+  line-height: 1.55 !important;
+  resize: vertical;
+  box-sizing: border-box !important;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--restavo-muted) 42%, transparent) transparent;
+}
+
+.mantine-Textarea-input::-webkit-scrollbar {
+  width: 6px;
+}
+
+.mantine-Textarea-input::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 6px 0;
+}
+
+.mantine-Textarea-input::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--restavo-muted) 38%, transparent);
+  border-radius: 999px;
+}
+
+.mantine-InputWrapper-label {
+  color: var(--restavo-heading) !important;
+  font-weight: 600 !important;
+  margin-bottom: 6px;
+}
+
+.mantine-InputWrapper-description {
+  color: var(--restavo-muted) !important;
+}
+
+/* Select / Combobox Dropdowns */
+.mantine-Combobox-dropdown,
+.mantine-Popover-dropdown {
+  background-color: var(--restavo-card-bg) !important;
+  border: 1px solid color-mix(in srgb, var(--restavo-primary) 30%, var(--restavo-border)) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.42) !important;
+  padding: 6px !important;
+}
+
+html:not(.dark) .mantine-Combobox-dropdown,
+html:not(.dark) .mantine-Popover-dropdown {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e4ee !important;
+  box-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06) !important;
+}
+
+.mantine-Combobox-option {
+  border-radius: 10px !important;
+  color: var(--restavo-body) !important;
+}
+
+.mantine-Combobox-option[data-combobox-selected],
+.mantine-Combobox-option:hover {
+  background-color: color-mix(in srgb, var(--restavo-primary) 14%, transparent) !important;
+  color: var(--restavo-heading) !important;
+}
+
+/* Buttons — Default / Light / Subtle / Filled */
+.mantine-Button-root {
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.mantine-Button-root:not([data-block='true']) {
+  flex-shrink: 0;
+}
+
+.mantine-Button-label {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.mantine-Button-root[data-variant='filled']:not([data-color='red']):not([data-color='green']):not([data-color='teal']) {
+  background: linear-gradient(135deg, var(--restavo-primary) 0%, var(--restavo-accent) 100%) !important;
+  color: var(--restavo-btn-text) !important;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--restavo-primary) 28%, transparent);
+}
+
+.mantine-Button-root[data-variant='filled']:not([data-color='red']):not([data-color='green']):not([data-color='teal']):hover {
+  filter: brightness(1.06);
+}
+
+.mantine-Button-root[data-variant='default'] {
+  background-color: color-mix(in srgb, var(--restavo-section-bg) 82%, var(--restavo-card-bg)) !important;
+  border: 1px solid var(--restavo-border) !important;
+  color: var(--restavo-heading) !important;
+}
+
+html:not(.dark) .mantine-Button-root[data-variant='default'] {
+  background-color: #ffffff !important;
+  border: 1px solid #d6dae6 !important;
+  color: var(--restavo-heading) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.mantine-Button-root[data-variant='default']:hover {
+  background-color: color-mix(in srgb, var(--restavo-primary) 14%, var(--restavo-card-bg)) !important;
+  border-color: color-mix(in srgb, var(--restavo-primary) 48%, var(--restavo-border)) !important;
+}
+
+html:not(.dark) .mantine-Button-root[data-variant='default']:hover {
+  background-color: #f4f5fa !important;
+  border-color: #c2c8da !important;
+}
+
+.mantine-Button-root[data-variant='light'] {
+  background-color: color-mix(in srgb, var(--restavo-primary) 16%, transparent) !important;
+  color: var(--restavo-accent) !important;
+  border: 1px solid color-mix(in srgb, var(--restavo-primary) 26%, transparent) !important;
+}
+
+html:not(.dark) .mantine-Button-root[data-variant='light'] {
+  background-color: color-mix(in srgb, var(--restavo-primary) 10%, #ffffff) !important;
+  color: var(--restavo-primary) !important;
+  border: 1px solid color-mix(in srgb, var(--restavo-primary) 22%, transparent) !important;
+}
+
+.mantine-Button-root[data-variant='light']:hover {
+  background-color: color-mix(in srgb, var(--restavo-primary) 24%, transparent) !important;
+}
+
+html:not(.dark) .mantine-Button-root[data-variant='light']:hover {
+  background-color: color-mix(in srgb, var(--restavo-primary) 16%, #ffffff) !important;
+}
+
+.mantine-Button-root[data-disabled] {
+  background-color: color-mix(in srgb, var(--restavo-card-bg) 85%, transparent) !important;
+  border: 1px solid var(--restavo-border) !important;
+  color: var(--restavo-muted) !important;
+  opacity: 0.65;
+  box-shadow: none !important;
+}
+
+/* SegmentedControl */
+.mantine-SegmentedControl-root {
+  background-color: color-mix(in srgb, var(--restavo-page-bg) 78%, var(--restavo-card-bg)) !important;
+  border: 1px solid var(--restavo-border) !important;
+  border-radius: 12px !important;
+  padding: 4px !important;
+}
+
+html:not(.dark) .mantine-SegmentedControl-root {
+  background-color: #eef0f7 !important;
+  border: 1px solid #e2e4ee !important;
+}
+
+.mantine-SegmentedControl-indicator {
+  background: linear-gradient(135deg, var(--restavo-primary) 0%, var(--restavo-accent) 100%) !important;
+  border-radius: 9px !important;
+  box-shadow: 0 3px 12px color-mix(in srgb, var(--restavo-primary) 28%, transparent) !important;
+}
+
+.mantine-SegmentedControl-label {
+  color: var(--restavo-muted) !important;
+  font-weight: 600 !important;
+  white-space: normal !important;
+  line-height: 1.25 !important;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+
+.mantine-SegmentedControl-label[data-active] {
+  color: #ffffff !important;
+}
+
+/* Normalized Switch & Checkbox — Prevent Oversized Controls or Overlapping Labels on Mobile */
+.mantine-Switch-root,
+.mantine-Checkbox-root {
+  max-width: 100%;
+}
+
+.mantine-Switch-body,
+.mantine-Checkbox-body {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+}
+
+.mantine-Switch-track {
+  flex-shrink: 0 !important;
+  width: 42px !important;
+  min-width: 42px !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  margin-top: 1px;
+  border: 1px solid var(--restavo-border) !important;
+  background-color: color-mix(in srgb, var(--restavo-page-bg) 70%, var(--restavo-card-bg)) !important;
+  cursor: pointer;
+}
+
+.mantine-Switch-input:checked + .mantine-Switch-track {
+  background-color: var(--restavo-primary) !important;
+  border-color: var(--restavo-primary) !important;
+}
+
+.mantine-Switch-thumb {
+  width: 18px !important;
+  height: 18px !important;
+  background-color: #ffffff !important;
+  border: none !important;
+}
+
+.mantine-Switch-labelWrapper,
+.mantine-Checkbox-labelWrapper {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+.mantine-Switch-label,
+.mantine-Checkbox-label {
+  padding-inline-start: 0 !important;
+  color: var(--restavo-body) !important;
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+  word-break: break-word;
+  cursor: pointer;
+}
+
+.mantine-Checkbox-inner {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  flex-shrink: 0 !important;
+  margin-top: 1px;
+}
+
+.mantine-Checkbox-input {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 6px !important;
+  border-color: var(--restavo-border) !important;
+  background-color: color-mix(in srgb, var(--restavo-page-bg) 68%, var(--restavo-card-bg)) !important;
+  cursor: pointer;
+}
+
+html:not(.dark) .mantine-Checkbox-input {
+  background-color: #ffffff !important;
+  border-color: #cbd2e1 !important;
+}
+
+.mantine-Checkbox-input:checked {
+  background-color: var(--restavo-primary) !important;
+  border-color: var(--restavo-primary) !important;
+}
+
+/* Code blocks */
+.mantine-Code-root {
+  background-color: color-mix(in srgb, var(--restavo-page-bg) 88%, var(--restavo-card-bg)) !important;
+  border: 1px solid var(--restavo-border) !important;
+  color: var(--restavo-body) !important;
+  border-radius: 12px !important;
+  padding: 12px 14px !important;
+}
+
+/* Tables */
+.mantine-Table-table {
+  color: var(--restavo-body) !important;
+}
+
+.mantine-Table-th {
+  color: var(--restavo-muted) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--restavo-border) !important;
+}
+
+.mantine-Table-td {
+  border-bottom: 1px solid color-mix(in srgb, var(--restavo-border) 65%, transparent) !important;
+}
+
+.mantine-Table-tr[data-striped='odd'] {
+  background-color: color-mix(in srgb, var(--restavo-section-bg) 55%, transparent) !important;
+}
+
+html:not(.dark) .mantine-Table-tr[data-striped='odd'] {
+  background-color: #f9fafd !important;
+}
+
+.mantine-Table-tr[data-hover]:hover {
+  background-color: color-mix(in srgb, var(--restavo-primary) 7%, transparent) !important;
+}
+
+/* Modern Modals & Drawers — Adaptive Light & Dark */
+.mantine-Modal-content {
+  background:
+    radial-gradient(circle at 85% 0%, color-mix(in srgb, var(--restavo-primary) 16%, transparent), transparent 45%),
+    var(--restavo-card-bg) !important;
+  border: 1px solid color-mix(in srgb, var(--restavo-primary) 30%, var(--restavo-border)) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 28px 84px rgba(0, 0, 0, 0.52) !important;
+  color: var(--restavo-body) !important;
+}
+
+html:not(.dark) .mantine-Modal-content {
+  background: #ffffff !important;
+  border: 1px solid #e2e4ee !important;
+  box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.18), 0 8px 20px -6px rgba(15, 23, 42, 0.08) !important;
+}
+
+.mantine-Modal-header {
+  background-color: var(--restavo-card-bg) !important;
+  border-bottom: 1px solid var(--restavo-border) !important;
+  padding: 16px 20px !important;
+  z-index: 20 !important;
+}
+
+.mantine-Modal-title {
+  color: var(--restavo-heading) !important;
+  font-weight: 800 !important;
+  font-size: 16px !important;
+  line-height: 1.3 !important;
+}
+
+.mantine-Modal-body {
+  padding: 18px 20px 24px !important;
+}
+
+.mantine-Modal-close,
+.mantine-Drawer-close {
+  color: var(--restavo-muted) !important;
+  border-radius: 10px !important;
+}
+
+.mantine-Modal-close:hover,
+.mantine-Drawer-close:hover {
+  background-color: color-mix(in srgb, var(--restavo-primary) 12%, transparent) !important;
+  color: var(--restavo-heading) !important;
+}
+
+.mantine-Drawer-content {
+  background: var(--restavo-card-bg) !important;
+  border-color: var(--restavo-border) !important;
+  color: var(--restavo-body) !important;
+}
+
+html:not(.dark) .mantine-Drawer-content {
+  background: #ffffff !important;
+  box-shadow: 0 20px 56px rgba(15, 23, 42, 0.14) !important;
+}
+
+.mantine-Drawer-header {
+  background-color: var(--restavo-card-bg) !important;
+  border-bottom: 1px solid var(--restavo-border) !important;
+  padding: 16px 20px !important;
+  z-index: 20 !important;
+}
+
+.mantine-Drawer-body {
+  padding: 18px 18px 28px !important;
+}
+
+/* Clean, Adaptive Floating Toast Notifications (Light + Dark Harmony) */
+.mantine-Notification-root {
+  background: color-mix(in srgb, var(--restavo-card-bg) 96%, #ffffff 4%) !important;
+  border: 1px solid color-mix(in srgb, var(--restavo-border) 85%, #ffffff 15%) !important;
+  border-radius: 14px !important;
+  padding: 13px 16px 13px 20px !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.04) !important;
+  backdrop-filter: blur(12px);
+}
+
+.mantine-Notification-root::before {
+  width: 4px !important;
+  top: 10px !important;
+  bottom: 10px !important;
+  inset-inline-start: 7px !important;
+  border-radius: 999px !important;
+}
+
+html:not(.dark) .mantine-Notification-root {
+  background: #ffffff !important;
+  border: 1px solid #e2e5f0 !important;
+  box-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.06) !important;
+}
+
+.mantine-Notification-title {
+  color: var(--restavo-heading) !important;
+  font-weight: 700 !important;
+  font-size: 13.5px !important;
+  line-height: 1.35 !important;
+  margin-bottom: 2px !important;
+}
+
+.mantine-Notification-description {
+  color: var(--restavo-muted) !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+}
+
+.mantine-Notification-closeButton {
+  color: var(--restavo-muted) !important;
+  border-radius: 8px !important;
+}
+
+.mantine-Notification-closeButton:hover {
+  background-color: color-mix(in srgb, var(--restavo-muted) 14%, transparent) !important;
+  color: var(--restavo-heading) !important;
+}
+
+/* Tabs & Dividers */
+.mantine-Divider-label {
+  color: var(--restavo-muted) !important;
+  font-weight: 600 !important;
+}
+
+.mantine-Tabs-list::before {
+  border-color: var(--restavo-border) !important;
+}
+
+.mantine-Tabs-tab {
+  color: var(--restavo-muted) !important;
+  font-weight: 600 !important;
+}
+
+.mantine-Tabs-tab[data-active] {
+  color: var(--restavo-heading) !important;
+  border-color: var(--restavo-primary) !important;
+}
+
+/* ============================================================================
+   RESTAVO / RESTAR SURFACE & VISUAL PRIMITIVES
+   ============================================================================ */
+
+.restavo-surface {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--restavo-card-bg) 97%, #ffffff 3%), var(--restavo-card-bg));
+  border: 1px solid var(--restavo-border);
+  border-radius: 18px;
+}
+
+html:not(.dark) .restavo-surface {
+  background: #ffffff;
+  border: 1px solid #e2e4ee;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 20px -8px rgba(15, 23, 42, 0.06);
+}
+
+.restavo-section-alt {
+  background-color: var(--restavo-section-bg);
+}
+
+.rs-gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--restavo-accent) 0%,
+    var(--restavo-primary) 52%,
+    color-mix(in srgb, var(--restavo-accent) 68%, #ffffff) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.rs-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--restavo-primary) 34%, transparent);
+  background: color-mix(in srgb, var(--restavo-primary) 11%, transparent);
+  color: var(--restavo-accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+}
+
+html:not(.dark) .rs-eyebrow {
+  color: var(--restavo-primary);
+}
+
+.rs-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--restavo-primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--restavo-primary) 24%, transparent);
+  flex-shrink: 0;
+}
+
+.rs-glass-card {
+  position: relative;
+  border: 1px solid var(--restavo-border);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 18% 6%, color-mix(in srgb, var(--restavo-primary) 13%, transparent), transparent 34%),
+    linear-gradient(180deg, color-mix(in srgb, var(--restavo-card-bg) 96%, #ffffff 4%), var(--restavo-card-bg));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 8%, transparent),
+    0 24px 64px rgba(0, 0, 0, 0.28);
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+html:not(.dark) .rs-glass-card {
+  background: #ffffff;
+  border-color: var(--restavo-border);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.rs-glass-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--restavo-primary) 48%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 10%, transparent),
+    0 28px 72px rgba(0, 0, 0, 0.36),
+    0 0 38px color-mix(in srgb, var(--restavo-primary) 16%, transparent);
+}
+
+html:not(.dark) .rs-glass-card:hover {
+  border-color: color-mix(in srgb, var(--restavo-primary) 42%, var(--restavo-border));
+  box-shadow:
+    0 14px 32px rgba(15, 23, 42, 0.08),
+    0 4px 12px color-mix(in srgb, var(--restavo-primary) 10%, transparent);
+}
+
+.rs-glass-static {
+  position: relative;
+  border: 1px solid var(--restavo-border);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse 64% 50% at 80% 35%, color-mix(in srgb, var(--restavo-primary) 15%, transparent), transparent 68%),
+    linear-gradient(155deg, color-mix(in srgb, var(--restavo-card-bg) 96%, #ffffff 4%), var(--restavo-card-bg));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff 8%, transparent),
+    0 28px 80px rgba(0, 0, 0, 0.3);
+}
+
+html:not(.dark) .rs-glass-static {
+  background:
+    radial-gradient(ellipse 60% 45% at 85% 20%, color-mix(in srgb, var(--restavo-primary) 6%, transparent), transparent 70%),
+    #ffffff;
+  border-color: var(--restavo-border);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.rs-price-pro {
+  border-color: color-mix(in srgb, var(--restavo-primary) 72%, transparent) !important;
+  background:
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--restavo-primary) 28%, transparent), transparent 42%),
+    linear-gradient(180deg, color-mix(in srgb, var(--restavo-primary) 10%, var(--restavo-card-bg)), var(--restavo-card-bg)) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--restavo-accent) 40%, transparent),
+    0 32px 84px rgba(0, 0, 0, 0.42),
+    0 0 54px color-mix(in srgb, var(--restavo-primary) 22%, transparent) !important;
+}
+
+html:not(.dark) .rs-price-pro {
+  border-color: color-mix(in srgb, var(--restavo-primary) 55%, var(--restavo-border)) !important;
+  background:
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--restavo-primary) 10%, transparent), transparent 48%),
+    #ffffff !important;
+  box-shadow:
+    0 18px 42px rgba(15, 23, 42, 0.09),
+    0 4px 16px color-mix(in srgb, var(--restavo-primary) 14%, transparent) !important;
+}
+
+.rs-grid-backdrop {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--restavo-heading) 4.5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--restavo-heading) 4.5%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.rs-btn-glow {
+  background: linear-gradient(135deg, var(--restavo-primary) 0%, var(--restavo-accent) 100%);
+  color: var(--restavo-btn-text);
+  border: 0;
+  border-radius: 14px;
+  font-weight: 700;
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--restavo-primary) 36%, transparent);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.rs-btn-glow:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 16px 40px color-mix(in srgb, var(--restavo-primary) 48%, transparent);
+}
+
+.rs-btn-ghost {
+  background: color-mix(in srgb, var(--restavo-card-bg) 82%, transparent);
+  color: var(--restavo-heading);
+  border: 1px solid var(--restavo-border);
+  border-radius: 14px;
+  font-weight: 600;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.rs-btn-ghost:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--restavo-primary) 50%, transparent);
+}
+
+@keyframes rs-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.rs-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: rs-marquee 30s linear infinite;
+}
+
+.rs-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ============================================================================
+   RESTAVO BLOG & EDITORIAL ARTICLE SYSTEM (Restarapp-inspired in site theme)
+   ============================================================================ */
+.restavo-blog-article-scope {
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: var(--restavo-body);
+  word-break: break-word;
+}
+
+.restavo-blog-article-scope > *:first-child {
+  margin-top: 0;
+}
+
+.restavo-blog-article-scope p {
+  margin: 0 0 1.2em;
+}
+
+.restavo-blog-article-scope h2 {
+  font-size: clamp(1.38rem, 2.3vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--restavo-heading);
+  margin: 2.1em 0 0.75em;
+  scroll-margin-top: 96px;
+}
+
+.restavo-blog-article-scope h3 {
+  font-size: clamp(1.12rem, 1.7vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--restavo-heading);
+  margin: 1.65em 0 0.6em;
+  scroll-margin-top: 96px;
+}
+
+.restavo-blog-article-scope h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--restavo-heading);
+  margin: 1.3em 0 0.5em;
+}
+
+.restavo-blog-article-scope a {
+  color: var(--restavo-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--restavo-primary) 45%, transparent);
+  transition: opacity 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.restavo-blog-article-scope a:hover {
+  text-decoration-color: var(--restavo-primary);
+  opacity: 0.9;
+}
+
+.restavo-blog-article-scope ul,
+.restavo-blog-article-scope ol {
+  margin: 0 0 1.3em;
+  padding-left: 1.45em;
+}
+
+.restavo-blog-article-scope li {
+  margin-bottom: 0.5em;
+}
+
+.restavo-blog-article-scope strong,
+.restavo-blog-article-scope b {
+  color: var(--restavo-heading);
+  font-weight: 700;
+}
+
+.restavo-blog-article-scope blockquote {
+  margin: 1.6em 0;
+  padding: 1.15rem 1.4rem;
+  border-radius: 16px;
+  border: 1px solid var(--restavo-border);
+  background: var(--restavo-section-bg);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--restavo-heading);
+}
+
+.restavo-blog-article-scope pre {
+  margin: 1.4em 0;
+  padding: 1rem 1.25rem;
+  border-radius: 14px;
+  border: 1px solid var(--restavo-border);
+  background: var(--restavo-section-bg);
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.restavo-blog-article-scope code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  padding: 0.14em 0.42em;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--restavo-primary) 12%, transparent);
+  color: var(--restavo-heading);
+}
+
+.restavo-blog-article-scope pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.restavo-blog-article-scope hr {
+  border: 0;
+  border-top: 1px solid var(--restavo-border);
+  margin: 2em 0;
+}
+
+.restavo-blog-article-scope img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid var(--restavo-border);
+  display: block;
+}
+
+.restavo-blog-article-scope figure.b-figure {
+  margin: 1.65em 0;
+}
+
+.restavo-blog-article-scope figure.b-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 13px;
+  color: var(--restavo-muted);
+  text-align: center;
+}
+
+.restavo-blog-article-scope .b-video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--restavo-border);
+  background: #0d0c14;
+}
+
+.restavo-blog-article-scope .b-video-embed iframe,
+.restavo-blog-article-scope .b-video-embed video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+/* Restarapp-style Summary Card (Коротко) */
+.restavo-blog-article-scope .b-summary {
+  margin: 1.5em 0 1.8em;
+  padding: 1.35rem 1.5rem;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--restavo-primary) 28%, var(--restavo-border));
+  background: color-mix(in srgb, var(--restavo-primary) 6%, var(--restavo-card-bg));
+}
+
+.restavo-blog-article-scope .b-summary__title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--restavo-heading);
+  margin: 0 0 0.75rem !important;
+}
+
+.restavo-blog-article-scope .b-summary ul {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.restavo-blog-article-scope .b-summary li {
+  margin-bottom: 0.45rem;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.restavo-blog-article-scope .b-summary li:last-child {
+  margin-bottom: 0;
+}
+
+/* Restarapp-style Callouts */
+.restavo-blog-article-scope .b-callout {
+  margin: 1.5em 0;
+  padding: 1.2rem 1.4rem;
+  border-radius: 16px;
+  border: 1px solid var(--restavo-border);
+  background: var(--restavo-section-bg);
+}
+
+.restavo-blog-article-scope .b-callout--warning {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.restavo-blog-article-scope .b-callout--tip {
+  border-color: rgba(16, 185, 129, 0.32);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.restavo-blog-article-scope .b-callout--info {
+  border-color: color-mix(in srgb, var(--restavo-primary) 35%, var(--restavo-border));
+  background: color-mix(in srgb, var(--restavo-primary) 8%, var(--restavo-card-bg));
+}
+
+.restavo-blog-article-scope .b-callout__title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--restavo-heading);
+  margin: 0 0 0.4rem !important;
+}
+
+.restavo-blog-article-scope .b-callout p:last-child {
+  margin-bottom: 0;
+}
+
+/* Restarapp-style Numbered Steps */
+.restavo-blog-article-scope ol.b-steps {
+  list-style: none;
+  padding-left: 0;
+  margin: 1.5em 0 1.8em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.restavo-blog-article-scope li.b-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  border: 1px solid var(--restavo-border);
+  background: var(--restavo-card-bg);
+  margin: 0;
+}
+
+.restavo-blog-article-scope .b-step__n {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--restavo-primary) 16%, transparent);
+  color: var(--restavo-primary);
+  font-weight: 800;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.restavo-blog-article-scope .b-step__title {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--restavo-heading);
+  margin-bottom: 0.25rem;
+}
+
+.restavo-blog-article-scope .b-step p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--restavo-body);
+}
+
+/* Restarapp-style Responsive Tables */
+.restavo-blog-article-scope .b-table {
+  margin: 1.5em 0 1.8em;
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid var(--restavo-border);
+  background: var(--restavo-card-bg);
+}
+
+.restavo-blog-article-scope .b-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.55;
+  min-width: 540px;
+}
+
+.restavo-blog-article-scope .b-table th {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--restavo-heading);
+  background: var(--restavo-section-bg);
+  border-bottom: 1px solid var(--restavo-border);
+}
+
+.restavo-blog-article-scope .b-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--restavo-border);
+  color: var(--restavo-body);
+  vertical-align: top;
+}
+
+.restavo-blog-article-scope .b-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Inline Editorial CTA block */
+.restavo-blog-article-scope .b-inline-cta {
+  margin: 1.8em 0;
+  padding: 1.4rem 1.6rem;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--restavo-primary) 35%, var(--restavo-border));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--restavo-primary) 10%, var(--restavo-card-bg)), var(--restavo-card-bg));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Visual Rich Text Editor Canvas */
+.restavo-wysiwyg {
+  min-height: 460px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  border: 1px solid var(--restavo-border);
+  background: var(--restavo-card-bg);
+  outline: none;
+  overflow-y: auto;
+}
+
+.restavo-wysiwyg:focus {
+  border-color: var(--restavo-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--restavo-primary) 16%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
